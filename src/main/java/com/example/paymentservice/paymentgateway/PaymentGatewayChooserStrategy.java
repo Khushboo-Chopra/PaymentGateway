@@ -6,9 +6,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class PaymentGatewayChooserStrategy {
     @Autowired
-    private RazorpayPaymentGateway razorpayPaymentGateway;
+    private RazorpayPaymentGateway razorpayGateway;
+
+    @Autowired
+    private StripePaymentGateway stripePaymentGateway;
 
     public IPayementGateway getBestPaymentGateway() {
-        return razorpayPaymentGateway;
+        return stripePaymentGateway;
     }
 }
